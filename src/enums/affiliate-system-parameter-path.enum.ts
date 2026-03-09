@@ -1,0 +1,16 @@
+export enum AffiliateSystemParameterPath {
+    AFFILIATE_CREDIT_VALUE = 'affiliate/credit_value',
+    AFFILIATE_ORDER_THRESHOLD = 'affiliate/order_threshold',
+    AFFILIATE_REFERRAL_EXPIRY = 'affiliate/referral_expiry',
+    AFFILIATE_DISCOUNT_THRESHOLD = 'affiliate/discount_threshold',
+    AFFILIATE_CREDIT_CAP = 'affiliate/credit_cap',
+    AFFILIATE_TIER_NORMAL_CREDITS_PER_ORDER = 'affiliate/tier/normal/credits_per_order',
+    AFFILIATE_TIER_BRONZE_CREDITS_PER_ORDER = 'affiliate/tier/bronze/credits_per_order',
+    AFFILIATE_TIER_SILVER_CREDITS_PER_ORDER = 'affiliate/tier/silver/credits_per_order',
+    AFFILIATE_TIER_GOLD_CREDITS_PER_ORDER = 'affiliate/tier/gold/credits_per_order',
+    AFFILIATE_TIER_NORMAL_REFERRAL_THRESHOLD = 'affiliate/tier/normal/referral_threshold',
+    AFFILIATE_TIER_BRONZE_REFERRAL_THRESHOLD = 'affiliate/tier/bronze/referral_threshold',
+    AFFILIATE_TIER_SILVER_REFERRAL_THRESHOLD = 'affiliate/tier/silver/referral_threshold',
+    AFFILIATE_TIER_GOLD_REFERRAL_THRESHOLD = 'affiliate/tier/gold/referral_threshold',
+    AFFILIATE_ORDER_NOTIFICATION_LIMIT = 'affiliate/order_notification_limit',
+}

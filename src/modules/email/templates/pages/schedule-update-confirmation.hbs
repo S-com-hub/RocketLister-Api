@@ -1,0 +1,20 @@
+{{#> layout}}
+    {{#*inline "content"}}
+        {{#if (eq action 'Rescheduled')}}
+            <p>Your appointment at {{listing.address}} {{listing.city}}, {{listing.state}} {{listing.zip_code}} WO#{{listing.id}} has been rescheduled from {{fromDate}} to {{toDate}}.</p>
+            <p>You will receive a new appointment confirmation email for the new date and time.</p>
+            <p>If you have any questions please don't hesitate to reach out to the office @ {{marketPhoneNumber}}.</p>
+        {{/if}}
+
+        {{#if (eq action 'On Hold')}}
+            <p>All appointments for the listing at {{listing.address}} {{listing.city}}, {{listing.state}} {{listing.zip_code}} WO#{{listing.id}} have been put on hold.</p>
+            <p>Appointments related to this order will be removed from our schedule until you contact us to reschedule.</p>
+            <p>You can reschedule appointments at anytime from the manage listing page.</p>
+        {{/if}}
+
+        {{#if (eq action 'Cancel')}}
+            <p>All appointments for the listing at {{listing.address}} {{listing.city}}, {{listing.state}} {{listing.zip_code}} WO#{{listing.id}} have been cancelled.</p>
+            <p>If you have any further questions, please don't hesitate to reach out to our office @ {{marketPhoneNumber}}.</p>
+        {{/if}}
+    {{/inline}}
+{{/layout}}

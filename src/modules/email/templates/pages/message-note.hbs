@@ -1,0 +1,13 @@
+
+   <p style="margin-top: 0;margin-bottom:30px;font-size: 16px;line-height: 1.5;">
+        New Message from Customer: "{{ note.customer_name }}"
+    </p>
+        <p style="margin-top: 0;margin-bottom:30px;font-size: 16px;line-height: 1.5;">
+            Regarding the property at <b>{{ note.address }}</b> (Order #{{ note.listing_id }})
+        </p>
+    <p style="margin-top: 0;margin-bottom:30px;font-size: 16px;line-height: 1.5;font-family: 'Courier New'">
+        {{ note.note }}
+    </p>
+    <p style="margin-top: 0;margin-bottom:30px;font-size: 16px;line-height: 1.5;">
+        - Rocket Lister Team
+    </p>

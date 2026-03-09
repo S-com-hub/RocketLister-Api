@@ -1,0 +1,135 @@
+{{#> layout}}
+
+{{#*inline "content"}}
+<!-- START CENTERED WHITE CONTAINER -->
+<h1>Order Received</h1>
+<p>Thank you {{customerFirstName}} for choosing Rocket Lister!</p>
+
+<p>We have received your order, summarized below:</p>
+
+<ul>
+    <li>Customer Name: {{customerName}}</li>
+    <li>Customer Email: {{customerEmail}}</li>
+    <li>Property Address: {{listing.address}}</li>
+    {{#if listing.unit_number}}
+    <li>Unit #{{listing.unit_number}}</li>
+    {{/if}}
+    <li>Order #: {{listing.id}}</li>
+    <li>Date Requested: {{dateRequested}}</li>
+    <li>Preferred Times: 1st Choice : {{firstChoiceTime}}, 2nd Choice : {{secondChoiceTime}}</li>
+    {{#if (eq backupContactOption 'fbon')}}
+    <li>If we are unable to honor your 1st or 2nd Choice, we will book the next available time slot.</li>
+    {{/if}}
+    {{#if (eq backupContactOption 'fbot')}}
+    <li>If we are unable to honor your 1st or 2nd Choice,we will text you to schedule this order.</li>
+    {{/if}}
+    {{#if (eq backupContactOption 'fboe')}}
+    <li>If we are unable to honor your 1st or 2nd Choice,we will email you to schedule this order.</li>
+    {{/if}}
+    {{#if (eq backupContactOption 'fbop')}}
+    <li>If we are unable to honor your 1st or 2nd Choice,we will call you to schedule this order.</li>
+    {{/if}}
+</ul>
+
+<p>You will receive an email confirmation and SMS message with the Appointment Time within two (2) business hours of
+    your order submission.</p>
+
+<p>Special Instructions: {{listing.special_instructions}}</p>
+
+<h2>Order Details:</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Package Name: {{packageName}}</th>
+        </tr>
+        <tr>
+            {{#unless excludePricing}}
+            <th>Package Total: ${{packagePrice}}</th>
+            {{/unless}}
+        </tr>
+    </thead>
+    <tbody>
+        {{#each packageServices}}
+        <tr>
+            <td style="padding-left: 10px">{{this.name}}</td>
+            <!--<td>${{this.price}}</td>-->
+        </tr>
+        {{/each}}
+        {{#each unselectedPackageProducts}}
+            <tr>
+                <td style="padding-left: 10px">
+                    {{this.name}}
+                    <br><span style="margin-left: 20px">(removed)</span></td>
+                <td></td>
+            </tr>
+        {{/each}}
+        {{#each unselectedPackagePosts}}
+            <tr>
+                <td style="padding-left: 10px">{{this.name}}</td>
+                <td>-${{this.price}}</td>
+            </tr>
+        {{/each}}
+
+        <!-- Iterate through aLaCarteServices array -->
+        {{#if aLaCarteServices}}
+        <tr>
+            <th>A la Carte </th>
+        </tr>
+
+        {{#unless excludePricing}}
+        {{#each aLaCarteServices}}
+        <tr style="padding-left: 10px">
+            <td>{{this.name}}</td>
+        <td>
+       {{#if (lt this.price 0)}}
+            -${{abs this.price}}
+       {{else}}
+          ${{this.price}}
+       {{/if}}
+      </td>
+        </tr>
+        {{/each}}
+        {{else}}
+        {{#each aLaCarteServices}}
+        <tr style="padding-left: 10px">
+            <td>{{this.name}}</td>
+        </tr>
+        {{/each}}
+        {{/unless}}
+        {{/if}}
+
+    </tbody>
+</table>
+
+
+{{#unless excludePricing}}
+    {{#if (gt discount 0)}}
+    <p>Total Before Discount: ${{originalTotal}}</p>
+    {{/if}}
+
+    {{#if discountCode }}
+    <p>Discount(s) Code : {{discountCode}}</p>
+    {{/if}}
+
+    {{#if (gt discount 0)}}
+        fix this
+        <p>Discount(s) if applicable: ${{discount}}</p>
+    {{/if}}
+
+    {{#if tripFee}}
+    <p> Trip Fee: ${{tripFee}}</p>
+    {{/if}}
+
+    {{#if distanceCharge}}
+    <p>Distance Charge: ${{distanceCharge}}</p>
+    {{/if}}
+
+    <p>Order Total: ${{orderTotal}}</p>
+{{/unless}}
+
+{{!-- <p>Estimated Duration to complete Services: {{serviceTimeHours}} hours and {{serviceTimeMinutes}} minutes</p> --}}
+
+{{!-- <p>Order #: {{orderNumber}}</p> --}}
+<!-- END CENTERED WHITE CONTAINER -->
+{{/inline}}
+{{/layout}}

@@ -1,0 +1,1 @@
+update rocketlister_new.product set code=concat('new_',code);

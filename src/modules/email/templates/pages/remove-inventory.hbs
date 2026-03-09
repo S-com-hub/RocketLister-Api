@@ -1,0 +1,21 @@
+{{#> layout}}
+
+{{#*inline "content"}}
+<!-- START CENTERED WHITE CONTAINER -->
+<p>We have received your request to remove inventory from {{address}}, {{city}}, {{state}} {{zip_code}}. <br>
+    Requested date: {{requestedDate}}. <br>
+    {{#if hasInstructions}}
+        Instructions: {{instructions}}. <br>
+    {{/if}}
+    The following items will be removed from this property:
+    <ul>
+        {{#each items}}
+            <li>{{this}}</li>
+        {{/each}}
+    </ul> <br>
+    If you would like Rocket Lister to remove & store a lockbox or other inventory you placed on the property, please
+    email us all pertinent information, including CBS & shackle codes. <br>
+    Thanks again for choosing Rocket Lister. We look forward to assisting with your next listing!</p>
+<!-- END CENTERED WHITE CONTAINER -->
+{{/inline}}
+{{/layout}}

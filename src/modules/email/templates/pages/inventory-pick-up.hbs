@@ -1,0 +1,23 @@
+{{#> layout}}
+
+{{#*inline "content"}}
+<!-- START CENTERED WHITE CONTAINER -->
+<p>We have received your request to pick up inventory from {{property_address}}, {{city}}, {{state}} {{zip_code}}. <br>
+Requested date: {{requestedDate}}. <br><br>
+
+The following items will be picked up from this property:<br>
+{{#each inventoryItem}}
+  {{this.type}}: {{this.qty}}<br>
+{{/each}}
+
+{{#if other}}
+  <br>
+  Other : {{other}}<br>
+{{/if}}
+
+<br>
+Thanks again for choosing Rocket Lister. We look forward to assisting with your next listing!</p>
+
+<!-- END CENTERED WHITE CONTAINER -->
+{{/inline}}
+{{/layout}}

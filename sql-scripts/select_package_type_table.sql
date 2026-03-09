@@ -1,0 +1,1 @@
+SELECT name, description FROM package_type;

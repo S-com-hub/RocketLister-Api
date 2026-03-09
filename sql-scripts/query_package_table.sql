@@ -1,0 +1,98 @@
+SELECT 
+`package`.`id` AS `package_id`, 
+`package`.`code` AS `package_code`, 
+`package`.`name` AS `package_name`, 
+`package`.`price` AS `package_price`, 
+`package`.`is_deleted` AS `package_is_deleted`, 
+`package`.`created_ts` AS `package_created_ts`, 
+`package`.`cardinality` AS `package_cardinality`, 
+`package`.`category_id` AS `package_category_id`, 
+`package`.`parent_package_id` AS `package_parent_package_id`, 
+`package`.`company_id` AS `package_company_id`, 
+`package`.`web_position` AS `package_web_position`, 
+`package_has_product`.`package_id` AS `package_has_product_package_id`, 
+`package_has_product`.`product_id` AS `package_has_product_product_id`, 
+`package_has_product`.`cardinality` AS `package_has_product_cardinality`, 
+`package_type`.`id` AS `package_type_id`, 
+`package_type`.`name` AS `package_type_name`, 
+`package_type`.`description` AS `package_type_description`, 
+`parent_package`.`id` AS `parent_package_id`, 
+`parent_package`.`code` AS `parent_package_code`, 
+`parent_package`.`name` AS `parent_package_name`, 
+`parent_package`.`price` AS `parent_package_price`, 
+`parent_package`.`is_deleted` AS `parent_package_is_deleted`, 
+`parent_package`.`created_ts` AS `parent_package_created_ts`, 
+`parent_package`.`cardinality` AS `parent_package_cardinality`, 
+`parent_package`.`category_id` AS `parent_package_category_id`, 
+`parent_package`.`parent_package_id` AS `parent_package_parent_package_id`, 
+`parent_package`.`company_id` AS `parent_package_company_id`, 
+`parent_package`.`web_position` AS `parent_package_web_position`, 
+`package_has_product_products`.`id` AS `package_has_product_products_id`, 
+`package_has_product_products`.`code` AS `package_has_product_products_code`, 
+`package_has_product_products`.`name` AS `package_has_product_products_name`, 
+`package_has_product_products`.`price` AS `package_has_product_products_price`, 
+`package_has_product_products`.`description` AS `package_has_product_products_description`, 
+`package_has_product_products`.`is_addon` AS `package_has_product_products_is_addon`, 
+`package_has_product_products`.`is_deleted` AS `package_has_product_products_is_deleted`, 
+`package_has_product_products`.`created_ts` AS `package_has_product_products_created_ts`, 
+`package_has_product_products`.`more_information` AS `package_has_product_products_more_information`, 
+`package_has_product_products`.`requires_trip` AS `package_has_product_products_requires_trip`, 
+`package_has_product_products`.`nice_name` AS `package_has_product_products_nice_name`, 
+`package_has_product_products`.`has_questions` AS `package_has_product_products_has_questions`, 
+`package_has_product_products`.`show_price` AS `package_has_product_products_show_price`, 
+`package_has_product_products`.`photographer_description` AS `package_has_product_products_photographer_description`, 
+`package_has_product_products`.`is_fee` AS `package_has_product_products_is_fee`, 
+`package_has_product_products`.`alacarte_increase` AS `package_has_product_products_alacarte_increase`, 
+`package_has_product_products`.`type` AS `package_has_product_products_type`, 
+`package_has_product_products`.`has_sqft_pricing` AS `package_has_product_products_has_sqft_pricing`, 
+`package_has_product_products`.`addon_type_id` AS `package_has_product_products_addon_type_id`, 
+`package_has_product_products`.`is_featured` AS `package_has_product_products_is_featured`, 
+`package_has_product_products`.`view_type` AS `package_has_product_products_view_type`, 
+`package_has_product_products`.`parent_product_id` AS `package_has_product_products_parent_product_id`, 
+`package_has_product_products`.`button_action` AS `package_has_product_products_button_action`, 
+`package_has_product_products`.`company_id` AS `package_has_product_products_company_id`, 
+`package_has_product_products`.`distance_charge` AS `package_has_product_products_distance_charge`, 
+`package_has_product_products`.`is_wordpress_visible` AS `package_has_product_products_is_wordpress_visible`, 
+`package_has_product_products`.`only_on_card` AS `package_has_product_products_only_on_card`, 
+`package_has_product_products_type`.`id` AS `package_has_product_products_type_id`, 
+`package_has_product_products_type`.`name` AS `package_has_product_products_type_name`, 
+`package_has_product_products_type`.`discription` AS `package_has_product_products_type_discription`, 
+`package_has_product_products_photos`.`id` AS `package_has_product_products_photos_id`, 
+`package_has_product_products_photos`.`image_url` AS `package_has_product_products_photos_image_url`, 
+`package_has_product_products_photos`.`discription` AS `package_has_product_products_photos_discription`, 
+`package_has_product_products_photos`.`product_id` AS `package_has_product_products_photos_product_id`, 
+`package_has_product_products_product_videos`.`id` AS `package_has_product_products_product_videos_id`, 
+`package_has_product_products_product_videos`.`url` AS `package_has_product_products_product_videos_url`, 
+`package_has_product_products_product_videos`.`discription` AS `package_has_product_products_product_videos_discription`, 
+`package_has_product_products_product_videos`.`product_id` AS `package_has_product_products_product_videos_product_id`, 
+`package_has_product_products_product_videos`.`thumbnail_url` AS `package_has_product_products_product_videos_thumbnail_url`, 
+`package_has_product_products_product_videos`.`duration` AS `package_has_product_products_product_videos_duration`, 
+`products_product_variant_price`.`id` AS `products_product_variant_price_id`, 
+`products_product_variant_price`.`market_id` AS `products_product_variant_price_market_id`, 
+`products_product_variant_price`.`product_id` AS `products_product_variant_price_product_id`, 
+`products_product_variant_price`.`squarefoot_id` AS `products_product_variant_price_squarefoot_id`, 
+`products_product_variant_price`.`per_photo` AS `products_product_variant_price_per_photo`, 
+`products_product_variant_price`.`flat_rate` AS `products_product_variant_price_flat_rate`, 
+`products_product_variant_price`.`price` AS `products_product_variant_price_price`, 
+`products_product_variant_price`.`service_time` AS `products_product_variant_price_service_time`, 
+`products_product_variant_price`.`status` AS `products_product_variant_price_status`, 
+`products_package_has_product_variant`.`id` AS `products_package_has_product_variant_id`, 
+`products_package_has_product_variant`.`product_variant_id` AS `products_package_has_product_variant_product_variant_id`, 
+`products_package_has_product_variant`.`package_id` AS `products_package_has_product_variant_package_id`, 
+`products_package_has_product_variant`.`price` AS `products_package_has_product_variant_price` 
+FROM `package` `package` 
+LEFT JOIN `package_has_product` `package_has_product` ON `package_has_product`.`package_id`=`package`.`id`  
+LEFT JOIN `package_type` `package_type` ON `package_type`.`id`=`package`.`category_id`  
+LEFT JOIN `package` `parent_package` ON `parent_package`.`id`=`package`.`parent_package_id`  
+LEFT JOIN `package_has_product_variant` `package_has_product_variant` ON `package_has_product_variant`.`package_id`=`package`.`id`  
+LEFT JOIN `product` `package_has_product_products` ON `package_has_product_products`.`id`=`package_has_product`.`product_id`  
+LEFT JOIN `product_addon_type` `package_has_product_products_type` ON `package_has_product_products_type`.`id`=`package_has_product_products`.`addon_type_id`  
+LEFT JOIN `product_photos` `package_has_product_products_photos` ON `package_has_product_products_photos`.`product_id`=`package_has_product_products`.`id`  
+LEFT JOIN `product_videos` `package_has_product_products_product_videos` ON `package_has_product_products_product_videos`.`product_id`=`package_has_product_products`.`id`  
+LEFT JOIN `product_variant_price` `products_product_variant_price` ON `products_product_variant_price`.`product_id`=`package_has_product_products`.`id`  
+LEFT JOIN `squarefoot_new` `product_variant_price_squarefoot` ON `product_variant_price_squarefoot`.`id`=`products_product_variant_price`.`squarefoot_id`  
+LEFT JOIN `package_has_product_variant` `products_package_has_product_variant` ON `products_package_has_product_variant`.`product_variant_id`=`products_product_variant_price`.`id` 
+WHERE ( `package`.`company_id`= 2 
+AND `products_product_variant_price`.`id` = `package_has_product_variant`.`product_variant_id` 
+AND  `products_package_has_product_variant`.`package_id` = `package_has_product`.`package_id` ) 
+AND `package`.`parent_package_id` IS NULL

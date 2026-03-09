@@ -1,0 +1,220 @@
+{{!-- Handlebars Template for Listing, Customer, and Transaction Objects --}}
+<style>
+    table, th, td {
+        border: 1px solid black;
+    }
+    table td {
+        padding: .5rem;
+    }
+    table {
+        border-collapse: collapse;
+    }
+    #inventory-section h3 {
+        margin-left: 1.5rem;
+    }
+</style>
+<div class="listing-details">
+    <h2>Property Details</h2>
+    <table style="width: 100%;">
+        <tbody>
+        <tr>
+            <td colspan="2"><strong>Address:</strong> {{listing.address}} {{listing.city}}, {{listing.state}} {{listing.zip_code}}</td>
+            <td><strong>Unit #:</strong> {{listing.unit_number}}</td>
+        </tr>
+        <tr>
+            <td><strong>Special Instructions:</strong> {{listing.access_special}}</td>
+            <td><strong>Square Footage:</strong> {{listing.square_footage}}</td>
+            <td><strong>Occupancy:</strong> {{listing.occupancy}}</td>
+        </tr>
+        <tr>
+            <td><strong>List Price:</strong> {{listing.list_price}}</td>
+            <td><strong>Beds:</strong> {{listing.bed_number}}</td>
+            <td><strong>Baths:</strong> {{listing.bath_number}}</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Access:</strong> {{listing.access_type}} <br>
+                <strong>Access Info:</strong> {{listing.access_info}} <br>
+                <strong>Preferred Date:</strong> {{listing.access_date}} <br>
+                <strong>Preferred Time(s):</strong> {{listing.access_time}} <br>
+                {{!-- <strong>Access confirmation:</strong> {{listing.access_date_time_more_important}} --}}
+            </td>
+            <td colspan="2">
+                <strong>Contact:</strong> {{listing.contact_selection}} <br>
+                <strong>Contact Name:</strong> {{listing.contact_name}} <br>
+                <strong>Contact Phone:</strong> {{listing.contact_phone}} <br>
+                <strong>Contact Email:</strong> {{listing.contact_email}}
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Gate Code:</strong> {{listing.gate_code}}</td>
+            <td><strong>Alarm Code:</strong> {{listing.alarm_code}}</td>
+            <td><strong>Post Install Date:</strong> {{listing.post_install_date}}</td>
+        </tr>
+        <tr>
+            <td><strong>Property Type:</strong> {{listing.property_type}}</td>
+            <td><strong>Sale/Rent:</strong> {{listing.sale_type}}</td>
+            <td><strong>Community Name:</strong> {{listing.community_name}}</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <strong>MLS:</strong> {{listing.mls_enter}} <br>
+                <strong>MLS Name:</strong> {{listing.mls_under_name}} <br>
+                <strong>MLS ID:</strong> {{listing.mls_under_id}} <br>
+                <strong>MLS Other Agent Username:</strong> {{listing.mls_other_agent_username}} <br>
+                <strong>MLS Other Agent Password:</strong> {{listing.mls_other_agent_password}}
+            </td>
+            <td>
+                <strong>Is First Order: </strong> {{listing.first_order}} <br>
+                <strong>Confirm Appt Via: </strong> {{listing.access_time_date_more_important}}
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="customer-details">
+    <h2>Customer Details</h2>
+    <table>
+        <tbody>
+        <tr>
+            <td><strong>ID:</strong> {{customer.id}}</td>
+            <td><strong>First Name:</strong> {{customer.first_name}}</td>
+            <td><strong>Last Name:</strong> {{customer.last_name}}</td>
+            <td><strong>Is Invoice:</strong> {{customer.is_invoice_customer}}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+{{#if orderOnBehalfOf }}
+    <div>
+        <h2>Ordering on Behalf of:</h2>
+        <strong>ID:</strong> {{orderOnBehalfOf.id}} <br>
+        <strong>First Name:</strong> {{orderOnBehalfOf.first_name}} <br>
+        <strong>Last Name:</strong> {{orderOnBehalfOf.last_name}}
+    </div>
+{{/if}}
+
+{{#if groupInstructions}}
+    <div>
+        <h2>Department Instructions:</h2>
+        <table>
+            <tbody>
+            {{#each groupInstructions}}
+                <tr>
+                    <td>{{this.groupInstructionType.name}}</td>
+                    <td>{{this.note}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    </div>
+{{/if}}
+
+<div id="inventory-section">
+    {{#if inventoryData.has_inventory}}
+        <h2>Selected Inventory</h2>
+    {{/if}}
+
+    {{#if inventoryData.signs}}
+        <h3>Signs</h3>
+        {{#if inventoryData.call_to_pickup_signs}}
+            <strong>CALL CUSTOMER TO PICKUP SIGNS</strong>
+        {{/if}}
+        <table>
+            <tbody>
+            {{#each inventoryData.signs}}
+                <tr>
+                    <td><strong>Description: </strong>{{this.description}}</td>
+                    <td><strong>Quantity: </strong>{{this.qty}}</td>
+                    <td><strong>Owner Id: </strong>{{this.customer_id}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+
+    {{#if inventoryData.riders}}
+        <h3>Riders</h3>
+        {{#if inventoryData.call_to_pickup_riders}}
+            <strong>CALL CUSTOMER TO PICKUP RIDERS</strong>
+        {{/if}}
+        <table>
+            <tbody>
+            {{#each inventoryData.riders}}
+                <tr>
+                    <td><strong>Description: </strong>{{this.description}}</td>
+                    <td><strong>Quantity: </strong>{{this.qty}}</td>
+                    <td><strong>Owner Id: </strong>{{this.customer_id}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+
+    {{#if inventoryData.lockboxes}}
+        <h3>Lockboxes</h3>
+        <table>
+            <tbody>
+            {{#each inventoryData.lockboxes}}
+                <tr>
+                    <td><strong>Type: </strong>{{this.type}}</td>
+                    <td><strong>Quantity: </strong>{{this.count}}</td>
+                    <td><strong>Owner Id: </strong>{{this.customer_id}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+
+    {{#if inventoryData.rental_riders}}
+        <h3>Rental Riders</h3>
+        <table>
+            <tbody>
+            {{#each inventoryData.rental_riders}}
+                <tr>
+                    <td><strong>Description: </strong>{{this.description}}</td>
+                    <td><strong>Quantity: </strong>{{this.qty}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+
+    {{#if inventoryData.posts}}
+        <h3>Posts</h3>
+        <table>
+            <tbody>
+            {{#each inventoryData.posts}}
+                <tr>
+                    <td><strong>Type: </strong>{{this.post_type}}</td>
+                    <td><strong>Color: </strong>{{this.color}}</td>
+                    <td><strong>Quantity: </strong>{{this.qty}}</td>
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+</div>
+
+<div class="transaction-details">
+    <h2>Transaction Details</h2>
+    <table>
+        <thead>
+        <th>Description</th>
+        <th>Price</th>
+        </thead>
+        <tbody>
+        {{#each transaction.transaction_items}}
+            <tr>
+                <td>{{this.description}}</td>
+                <td>{{this.price}}</td>
+            </tr>
+        {{/each}}
+        </tbody>
+    </table>
+
+    <strong>Order Total:</strong> {{transaction.total}} <br>
+    <strong>Auth Trans ID:</strong> {{transaction.payment_transaction_id}} <br>
+</div>

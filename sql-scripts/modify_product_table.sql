@@ -1,0 +1,1 @@
+alter table lister_staging.product modify column code varchar(50) not null;

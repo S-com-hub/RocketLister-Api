@@ -1,0 +1,1 @@
+SELECT name, discription FROM product_addon_type;

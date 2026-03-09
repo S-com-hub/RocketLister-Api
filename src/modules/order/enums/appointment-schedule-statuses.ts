@@ -1,0 +1,15 @@
+export enum AppointmentScheduleStatuses {
+  NEEDS_SCHEDULED = 'Needs Scheduled',
+  CLAIMED = 'Claimed',
+  AWAITING_CONFIRMATION = 'Awaiting Confirmation',
+  CONFIRMED_AGENT_PHONE = 'Confirmed with Agent Phone',
+  CONFIRMED_AGENT_MESSAGE = 'Confirmed with Agent Message',
+  CONFIRMED_OCCUPANT_PHONE = 'Confirmed with Occupant Phone',
+  CONFIRMED_OCCUPANT_MESSAGE = 'Confirmed with Occupant Message',
+  ON_HOLD = 'On Hold',
+  ACTIVE = 'Active',
+  RESCHEDULE = 'Reschedule',
+  CANCELLED = 'Cancelled',
+  RESCHEDULED = 'Rescheduled',
+  COMPLETED = 'Completed',
+}

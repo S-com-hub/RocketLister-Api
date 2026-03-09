@@ -1,0 +1,2 @@
+SELECT p.code, p.name, p.description, p.is_addon, p.is_featured, p.view_type, p.nice_name, p.button_action, p.distance_charge, p.is_wordpress_visible, p.company_id, pat.name as addon_name, pat.discription as add_description FROM product as p
+LEFT JOIN product_addon_type as pat on p.addon_type_id = pat.id;
